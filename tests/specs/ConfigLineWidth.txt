@@ -1,0 +1,13 @@
+~~ lineWidth: 40 ~~
+== should wrap lines at lineWidth ==
+fn compute(first_arg: usize, second_arg: usize) -> usize {
+    first_arg + second_arg
+}
+
+[expect]
+fn compute(
+    first_arg: usize,
+    second_arg: usize,
+) -> usize {
+    first_arg + second_arg
+}

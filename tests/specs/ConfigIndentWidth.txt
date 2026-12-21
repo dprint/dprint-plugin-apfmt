@@ -1,0 +1,14 @@
+~~ indentWidth: 2 ~~
+== should indent with indentWidth spaces ==
+fn main() {
+    if true {
+        println!("hi");
+    }
+}
+
+[expect]
+fn main() {
+  if true {
+    println!("hi");
+  }
+}

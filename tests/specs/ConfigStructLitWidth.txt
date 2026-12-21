@@ -1,0 +1,10 @@
+~~ structLitWidth: 40 ~~
+== should keep struct literal on one line within structLitWidth ==
+fn run() {
+    let p = Point { x: 10, y: 20, z: 30 };
+}
+
+[expect]
+fn run() {
+    let p = Point { x: 10, y: 20, z: 30 };
+}

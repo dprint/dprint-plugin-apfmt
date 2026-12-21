@@ -1,0 +1,12 @@
+~~ fnCallWidth: 20 ~~
+== should break function calls wider than fnCallWidth ==
+fn run() {
+    compute(first_arg, second_arg);
+}
+
+[expect]
+fn run() {
+    compute(
+        first_arg, second_arg,
+    );
+}

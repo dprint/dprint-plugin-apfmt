@@ -1,0 +1,22 @@
+~~ matchBlockTrailingComma: true ~~
+== should add trailing comma after block match arms ==
+fn describe(n: u32) -> &'static str {
+    match n {
+        0 => {
+            println!("zero");
+            "zero"
+        }
+        _ => "other",
+    }
+}
+
+[expect]
+fn describe(n: u32) -> &'static str {
+    match n {
+        0 => {
+            println!("zero");
+            "zero"
+        },
+        _ => "other",
+    }
+}

@@ -1,0 +1,13 @@
+~~ structVariantWidth: 10 ~~
+== should break enum struct variant wider than structVariantWidth ==
+enum Message {
+    Move { x: i32, y: i32 },
+}
+
+[expect]
+enum Message {
+    Move {
+        x: i32,
+        y: i32,
+    },
+}

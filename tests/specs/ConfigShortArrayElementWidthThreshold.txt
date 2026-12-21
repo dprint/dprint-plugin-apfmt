@@ -1,0 +1,11 @@
+~~ shortArrayElementWidthThreshold: 0, arrayWidth: 15 ~~
+== should put one array element per line when filling is disabled ==
+const ITEMS: [u32; 4] = [100, 200, 300, 400];
+
+[expect]
+const ITEMS: [u32; 4] = [
+    100,
+    200,
+    300,
+    400,
+];

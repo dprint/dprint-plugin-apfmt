@@ -1,0 +1,11 @@
+~~ attrFnLikeWidth: 20 ~~
+== should break function-like attributes wider than attrFnLikeWidth ==
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+fn run() {}
+
+[expect]
+#[allow(
+    clippy::too_many_arguments,
+    clippy::type_complexity,
+)]
+fn run() {}

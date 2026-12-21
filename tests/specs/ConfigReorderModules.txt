@@ -1,0 +1,8 @@
+~~ reorderModules: false ~~
+== should preserve module declaration order ==
+mod zebra;
+mod alpha;
+
+[expect]
+mod zebra;
+mod alpha;

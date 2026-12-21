@@ -1,0 +1,10 @@
+~~ overflowLinePenalty: 100, lineWidth: 20 ~~
+== should avoid extra overflowing lines when overflowLinePenalty is high ==
+fn run() {
+    compute(very_long_first_argument, very_long_second_argument);
+}
+
+[expect]
+fn run() {
+    compute(very_long_first_argument, very_long_second_argument);
+}

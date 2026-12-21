@@ -1,0 +1,30 @@
+{
+  "name": "@dprint/apfmt",
+  "version": "0.0.0",
+  "description": "Wasm buffer for dprint-plugin-apfmt.",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dprint/dprint-plugin-apfmt.git"
+  },
+  "keywords": [
+    "rust",
+    "apfmt",
+    "code",
+    "formatter",
+    "dprint"
+  ],
+  "author": "David Sherret",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/dprint/dprint-plugin-apfmt/issues"
+  },
+  "homepage": "https://github.com/dprint/dprint-plugin-apfmt#readme",
+  "scripts": {
+    "test": "node index.test.js"
+  },
+  "devDependencies": {
+    "@dprint/formatter": "~0.4.0"
+  }
+}

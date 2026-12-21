@@ -1,0 +1,16 @@
+~~ singleLineIfElseMaxWidth: 10 ~~
+== should break if-else wider than singleLineIfElseMaxWidth ==
+fn run(cond: bool) -> u32 {
+    let x = if cond { 1 } else { 2 };
+    x
+}
+
+[expect]
+fn run(cond: bool) -> u32 {
+    let x = if cond {
+        1
+    } else {
+        2
+    };
+    x
+}

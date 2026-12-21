@@ -1,0 +1,6 @@
+~~ edition: 2015 ~~
+== should parse edition 2015 syntax ==
+fn f(x: Box<Copy>) {}
+
+[expect]
+fn f(x: Box<Copy>) {}

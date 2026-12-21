@@ -1,0 +1,14 @@
+~~ trailingSemicolon: false ~~
+== should omit trailing semicolon on jump statements ==
+fn check(ready: bool) {
+    if !ready {
+        return;
+    }
+}
+
+[expect]
+fn check(ready: bool) {
+    if !ready {
+        return
+    }
+}

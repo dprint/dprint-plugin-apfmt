@@ -1,0 +1,52 @@
+== should format Rust code ==
+use std::collections::{BTreeMap,HashMap};
+use std::fmt;
+
+#[derive(Debug,Clone)]
+pub struct Point{x:f64,y:f64}
+
+impl fmt::Display for Point{
+fn fmt(&self,f:&mut fmt::Formatter<'_>)->fmt::Result{write!(f,"({}, {})",self.x,self.y)}
+}
+
+pub async fn distances(points:&[Point])->HashMap<usize,f64>{
+    let mut result=HashMap::new();
+    for (i,p) in points.iter().enumerate(){ result.insert(i,(p.x*p.x+p.y*p.y).sqrt()); }
+    let sorted: BTreeMap<_, _> = result.iter().map(|(k, v)| (*k, *v)).filter(|(_, v)| *v > 1.0).collect();
+    if sorted.is_empty() { return result } else { println!("{} points are far away", sorted.len()); }
+    result
+}
+
+[expect]
+use std::collections::{BTreeMap, HashMap};
+use std::fmt;
+
+#[derive(Debug, Clone)]
+pub struct Point {
+    x: f64,
+    y: f64,
+}
+
+impl fmt::Display for Point {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
+}
+
+pub async fn distances(points: &[Point]) -> HashMap<usize, f64> {
+    let mut result = HashMap::new();
+    for (i, p) in points.iter().enumerate() {
+        result.insert(i, (p.x * p.x + p.y * p.y).sqrt());
+    }
+    let sorted: BTreeMap<_, _> = result
+        .iter()
+        .map(|(k, v)| (*k, *v))
+        .filter(|(_, v)| *v > 1.0)
+        .collect();
+    if sorted.is_empty() {
+        return result;
+    } else {
+        println!("{} points are far away", sorted.len());
+    }
+    result
+}

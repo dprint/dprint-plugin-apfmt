@@ -1,0 +1,13 @@
+~~ blankLinesUpperBound: 2 ~~
+== should allow up to blankLinesUpperBound consecutive blank lines ==
+fn first() {}
+
+
+
+fn second() {}
+
+[expect]
+fn first() {}
+
+
+fn second() {}

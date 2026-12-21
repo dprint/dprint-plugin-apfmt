@@ -1,0 +1,12 @@
+~~ normalizeCommentSigilSpacing: true ~~
+== should add spaces after comment opening sigils ==
+//compute the sum
+fn add(a: i32, b: i32) -> i32 {
+    a + /*offset*/ b
+}
+
+[expect]
+// compute the sum
+fn add(a: i32, b: i32) -> i32 {
+    a + /* offset */ b
+}

@@ -1,0 +1,13 @@
+~~ chainWidth: 20 ~~
+== should break method chains wider than chainWidth ==
+fn run() {
+    items.iter().map(|x| x + 1).collect();
+}
+
+[expect]
+fn run() {
+    items
+        .iter()
+        .map(|x| x + 1)
+        .collect();
+}

@@ -1,0 +1,4 @@
+# ra_ap_syntax drops parsed syntax trees on a background thread unless `no_salsa_async_drops` is
+# set, which panics on wasm32-unknown-unknown where threads aren't supported.
+[target.wasm32-unknown-unknown]
+rustflags = ["--cfg", "no_salsa_async_drops", "-C", "target-feature=+simd128"]

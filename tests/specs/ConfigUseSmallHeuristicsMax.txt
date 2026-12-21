@@ -1,0 +1,12 @@
+~~ useSmallHeuristics: max ~~
+== should allow wider small constructs with max heuristics ==
+fn run() {
+    let p = Point { x: 10, y: 20, z: 30 };
+    compute(first_value, second_value, third_value, fourth_value);
+}
+
+[expect]
+fn run() {
+    let p = Point { x: 10, y: 20, z: 30 };
+    compute(first_value, second_value, third_value, fourth_value);
+}

@@ -1,0 +1,10 @@
+~~ formatMacroBodies: false ~~
+== should leave macro_rules bodies unformatted ==
+macro_rules! greet {
+    ($name:expr) => { println!(  "hello {}",   $name  ) };
+}
+
+[expect]
+macro_rules! greet {
+    ($name:expr) => { println!(  "hello {}",   $name  ) };
+}

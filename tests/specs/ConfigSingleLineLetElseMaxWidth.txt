@@ -1,0 +1,14 @@
+~~ singleLineLetElseMaxWidth: 0 ~~
+== should break let-else when singleLineLetElseMaxWidth is 0 ==
+fn run(value: Option<u32>) -> u32 {
+    let Some(x) = value else { return 0 };
+    x
+}
+
+[expect]
+fn run(value: Option<u32>) -> u32 {
+    let Some(x) = value else {
+        return 0;
+    };
+    x
+}

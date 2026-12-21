@@ -1,0 +1,14 @@
+~~ trailingCommentAlignThreshold: 0 ~~
+== should disable trailing comment alignment ==
+struct S {
+    a: u8, // a
+    bb: u8, // b
+    cccccccccc: String, // c
+}
+
+[expect]
+struct S {
+    a: u8, // a
+    bb: u8, // b
+    cccccccccc: String, // c
+}

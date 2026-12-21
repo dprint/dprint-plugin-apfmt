@@ -1,0 +1,321 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-apfmt/0.0.0/schema.json",
+  "type": "object",
+  "x-plugin": {
+    "displayName": "apfmt",
+    "description": "apfmt (Rust) wrapper plugin.",
+    "keywords": [
+      "rust",
+      "apfmt"
+    ],
+    "configKey": "apfmt",
+    "fileExtensions": [
+      "rs"
+    ],
+    "configExcludes": []
+  },
+  "x-playground": {
+    "input": [
+      "use std::collections::{HashMap,BTreeMap};",
+      "use std::fmt;",
+      "",
+      "#[derive(Debug,Clone)]",
+      "pub struct Point{x:f64,y:f64}",
+      "",
+      "impl fmt::Display for Point{",
+      "fn fmt(&self,f:&mut fmt::Formatter<'_>)->fmt::Result{write!(f,\"({}, {})\",self.x,self.y)}",
+      "}",
+      "",
+      "pub async fn distances(points:&[Point])->HashMap<usize,f64>{",
+      "    let mut result=HashMap::new();",
+      "    for (i,p) in points.iter().enumerate(){ result.insert(i,(p.x*p.x+p.y*p.y).sqrt()); }",
+      "    let sorted: BTreeMap<_, _> = result.iter().map(|(k, v)| (*k, *v)).filter(|(_, v)| *v > 1.0).collect();",
+      "    if sorted.is_empty() { return result } else { println!(\"{} points are far away\", sorted.len()); }",
+      "    result",
+      "}"
+    ]
+  },
+  "x-sections": [
+    {
+      "title": "General",
+      "description": "The width, indentation, newlines, Rust edition, blank lines, and unsupported syntax handling.",
+      "properties": [
+        "lineWidth",
+        "indentWidth",
+        "newLineKind",
+        "edition",
+        "blankLinesUpperBound",
+        "allowUnsupported"
+      ]
+    },
+    {
+      "title": "Width heuristics",
+      "description": "Single-line width limits for small constructs, derived from `lineWidth` and `useSmallHeuristics`, plus filling and overflow penalties.",
+      "properties": [
+        "useSmallHeuristics",
+        "fnCallWidth",
+        "attrFnLikeWidth",
+        "structLitWidth",
+        "structVariantWidth",
+        "arrayWidth",
+        "chainWidth",
+        "singleLineIfElseMaxWidth",
+        "singleLineLetElseMaxWidth",
+        "shortArrayElementWidthThreshold",
+        "overflowLinePenalty"
+      ]
+    },
+    {
+      "title": "Syntax and punctuation",
+      "description": "Trailing semicolons, match commas, module ordering, and macro bodies.",
+      "properties": [
+        "trailingSemicolon",
+        "matchBlockTrailingComma",
+        "reorderModules",
+        "formatMacroBodies"
+      ]
+    },
+    {
+      "title": "Comments",
+      "description": "Trailing comment alignment and comment sigil spacing.",
+      "properties": [
+        "trailingCommentAlignThreshold",
+        "normalizeCommentSigilSpacing"
+      ]
+    }
+  ],
+  "properties": {
+    "lineWidth": {
+      "description": "The maximum width of each line (apfmt's `max_width`).",
+      "default": 100,
+      "type": "integer",
+      "minimum": 1
+    },
+    "indentWidth": {
+      "description": "The number of spaces per indentation level (apfmt's `tab_spaces`).",
+      "default": 4,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "newLineKind": {
+      "description": "The kind of newline to use (apfmt's `newline_style`).",
+      "type": "string",
+      "default": "auto",
+      "oneOf": [
+        {
+          "const": "auto",
+          "description": "For each file, uses the newline kind found at the end of the last line."
+        },
+        {
+          "const": "crlf",
+          "description": "Uses carriage return, line feed."
+        },
+        {
+          "const": "lf",
+          "description": "Uses line feed."
+        },
+        {
+          "const": "system",
+          "description": "Uses the system standard (ex. crlf on Windows)."
+        }
+      ]
+    },
+    "edition": {
+      "description": "The Rust edition to parse.",
+      "type": "string",
+      "default": "2024",
+      "oneOf": [
+        {
+          "const": "2015",
+          "description": "Rust 2015 edition."
+        },
+        {
+          "const": "2018",
+          "description": "Rust 2018 edition."
+        },
+        {
+          "const": "2021",
+          "description": "Rust 2021 edition."
+        },
+        {
+          "const": "2024",
+          "description": "Rust 2024 edition."
+        }
+      ]
+    },
+    "useSmallHeuristics": {
+      "description": "How the width limits (`fnCallWidth` through `singleLineLetElseMaxWidth`) are derived from `lineWidth`.",
+      "type": "string",
+      "default": "default",
+      "oneOf": [
+        {
+          "const": "default",
+          "description": "Uses the default limits for `lineWidth` up to 100, and scales them up when `lineWidth` is larger."
+        },
+        {
+          "const": "max",
+          "description": "Sets all width limits to `lineWidth`."
+        },
+        {
+          "const": "off",
+          "description": "Sets `fnCallWidth`, `attrFnLikeWidth`, `arrayWidth`, and `chainWidth` to `lineWidth`, and the rest to `0`."
+        }
+      ],
+      "x-example": {
+        "input": [
+          "fn run() {",
+          "    let p = Point { x: 10, y: 20, z: 30 };",
+          "    compute(first_value, second_value, third_value, fourth_value, fifth_value);",
+          "}"
+        ]
+      }
+    },
+    "fnCallWidth": {
+      "description": "Maximum width of call arguments on a single line. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 60,
+      "type": "integer",
+      "minimum": 0
+    },
+    "attrFnLikeWidth": {
+      "description": "Maximum width of the arguments of a function-like attribute on a single line. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 70,
+      "type": "integer",
+      "minimum": 0
+    },
+    "structLitWidth": {
+      "description": "Maximum width of the fields of a struct literal or pattern on a single line. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 18,
+      "type": "integer",
+      "minimum": 0
+    },
+    "structVariantWidth": {
+      "description": "Maximum width of the fields of an enum struct variant on a single line. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 35,
+      "type": "integer",
+      "minimum": 0
+    },
+    "arrayWidth": {
+      "description": "Maximum width of array elements on a single line. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 60,
+      "type": "integer",
+      "minimum": 0
+    },
+    "chainWidth": {
+      "description": "Maximum width of a chain of fields and method calls on a single line. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 60,
+      "type": "integer",
+      "minimum": 0
+    },
+    "singleLineIfElseMaxWidth": {
+      "description": "Maximum width of a single-line `if a { b } else { c }`. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 50,
+      "type": "integer",
+      "minimum": 0
+    },
+    "singleLineLetElseMaxWidth": {
+      "description": "Maximum width of a single-line `let ... else { ... };`; `0` always breaks it. Scaled from `lineWidth` and `useSmallHeuristics` when unset, and capped at `lineWidth` when set.",
+      "default": 50,
+      "type": "integer",
+      "minimum": 0
+    },
+    "blankLinesUpperBound": {
+      "description": "Maximum number of consecutive blank lines.",
+      "default": 1,
+      "type": "integer",
+      "minimum": 0
+    },
+    "shortArrayElementWidthThreshold": {
+      "description": "Maximum width of simple call arguments and array elements that are filled on lines instead of one per line; `0` disables filling.",
+      "default": 10,
+      "type": "integer",
+      "minimum": 0
+    },
+    "trailingSemicolon": {
+      "description": "Whether to put `;` after a `return`, `break`, or `continue` ending a block.",
+      "default": true,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "fn check(ready: bool) {",
+          "    if !ready {",
+          "        return;",
+          "    }",
+          "}"
+        ]
+      }
+    },
+    "matchBlockTrailingComma": {
+      "description": "Whether to put `,` after a match arm whose body is a block.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "fn describe(n: u32) -> &'static str {",
+          "    match n {",
+          "        0 => {",
+          "            println!(\"zero\");",
+          "            \"zero\"",
+          "        }",
+          "        _ => \"other\",",
+          "    }",
+          "}"
+        ]
+      }
+    },
+    "reorderModules": {
+      "description": "Whether to sort groups of `mod name;`.",
+      "default": true,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "mod zebra;",
+          "mod alpha;"
+        ]
+      }
+    },
+    "formatMacroBodies": {
+      "description": "Whether to format the bodies of `macro_rules!`.",
+      "default": true,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "macro_rules! greet {",
+          "    ($name:expr) => { println!(  \"hello {}\",   $name  ) };",
+          "}"
+        ]
+      }
+    },
+    "trailingCommentAlignThreshold": {
+      "description": "Trailing comments of list items are aligned, except after a few widest items separated from the others by a gap of more than this number of columns; `0` disables alignment.",
+      "default": 40,
+      "type": "integer",
+      "minimum": 0
+    },
+    "overflowLinePenalty": {
+      "description": "Cost of a line exceeding `lineWidth`, in columns of overflow.",
+      "default": 20,
+      "type": "integer",
+      "minimum": 0
+    },
+    "normalizeCommentSigilSpacing": {
+      "description": "Whether to put a space after the opening of a comment (`//a` -> `// a`, `/*a*/` -> `/* a */`).",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "//compute the sum",
+          "fn add(a: i32, b: i32) -> i32 {",
+          "    a + /*offset*/ b",
+          "}"
+        ]
+      }
+    },
+    "allowUnsupported": {
+      "description": "Whether to copy syntax apfmt cannot format yet unchanged into the output instead of failing with an error.",
+      "default": true,
+      "type": "boolean"
+    }
+  }
+}
