@@ -161,7 +161,7 @@ dependencies = [
 
 [[package]]
 name = "dprint-plugin-apfmt"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "apfmt-core",
  "dprint-core",
